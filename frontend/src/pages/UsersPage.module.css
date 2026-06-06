@@ -1,0 +1,25 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 0.9375rem;
+}
+
+.checkbox input {
+  width: 16px;
+  height: 16px;
+}
+
+.formError {
+  color: #b91c1c;
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+}

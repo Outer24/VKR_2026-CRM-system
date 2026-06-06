@@ -1,0 +1,148 @@
+.page {
+  display: flex;
+  min-height: 100vh;
+}
+
+.hero {
+  flex: 1;
+  background: linear-gradient(145deg, #e30613 0%, #a8040e 55%, #1a1a1a 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px;
+}
+
+.heroLogo {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  margin-bottom: 24px;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: 28px;
+}
+
+.hero p {
+  margin: 0;
+  opacity: 0.92;
+  max-width: 360px;
+  line-height: 1.5;
+}
+
+.formSection {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--color-bg);
+}
+
+.form {
+  width: 100%;
+  max-width: 400px;
+  background: var(--color-surface);
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  border-top: 4px solid var(--color-primary);
+}
+
+.form h2 {
+  margin: 0 0 24px;
+  font-size: 22px;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.label input {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.label input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.checkbox input {
+  accent-color: var(--color-primary);
+}
+
+.submit {
+  width: 100%;
+  padding: 12px;
+}
+
+.error {
+  color: var(--color-danger);
+  background: var(--color-danger-bg);
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.hint {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.linkBtn {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.demo {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.demo ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.demo button {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  cursor: pointer;
+  padding: 4px 0;
+  font-size: 12px;
+  text-align: left;
+}
+
+.demo button:hover {
+  text-decoration: underline;
+}

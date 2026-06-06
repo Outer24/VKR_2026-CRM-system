@@ -1,0 +1,13 @@
+.container {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 800px;
+}

@@ -1,0 +1,169 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Role {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String?
+  users       User[]
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  roleId       Int       @map("role_id")
+  fullName     String    @map("full_name")
+  email        String    @unique
+  passwordHash String    @map("password_hash")
+  isActive     Boolean   @default(true) @map("is_active")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  role         Role      @relation(fields: [roleId], references: [id])
+  applications Application[] @relation("ResponsibleUser")
+  documents    Document[] @relation("VerifiedBy")
+  payments     Payment[] @relation("ConfirmedBy")
+  statusHistory ApplicationStatusHistory[]
+}
+
+model Applicant {
+  id                    Int       @id @default(autoincrement())
+  fullName              String    @map("full_name")
+  birthDate             DateTime  @map("birth_date")
+  gender                String?
+  citizenship           String?
+  snils                 String?
+  phone                 String
+  email                 String
+  passportSeries        String?   @map("passport_series")
+  passportNumber        String?   @map("passport_number")
+  passportIssueDate     DateTime? @map("passport_issue_date")
+  passportIssuedBy      String?   @map("passport_issued_by")
+  passportDepartmentCode String?  @map("passport_department_code")
+  registrationAddress   String?   @map("registration_address")
+  educationLevel        String?   @map("education_level")
+  educationInstitution  String?   @map("education_institution")
+  graduationYear        Int?      @map("graduation_year")
+  schoolGrades          Json      @default("[]") @map("school_grades")
+  egeResults            Json      @default("[]") @map("ege_results")
+  dataProcessingConsent Boolean   @default(false) @map("data_processing_consent")
+  consentSignedAt       DateTime? @map("consent_signed_at")
+  fieldStatuses         Json      @default("{}") @map("field_statuses")
+  createdAt             DateTime  @default(now()) @map("created_at")
+  applications          Application[]
+  documents             Document[]
+  notifications         Notification[]
+}
+
+model Program {
+  id                Int                      @id @default(autoincrement())
+  code              String
+  name              String
+  educationLevel    String?                  @map("education_level")
+  studyForm         String                   @map("study_form")
+  duration          String?
+  price             Float                    @default(0)
+  isActive          Boolean                  @default(true) @map("is_active")
+  applications      Application[]
+  requiredDocuments ProgramRequiredDocument[]
+}
+
+model ProgramRequiredDocument {
+  id             Int          @id @default(autoincrement())
+  programId      Int          @map("program_id")
+  documentTypeId Int          @map("document_type_id")
+  program        Program      @relation(fields: [programId], references: [id], onDelete: Cascade)
+  documentType   DocumentType @relation(fields: [documentTypeId], references: [id], onDelete: Cascade)
+
+  @@unique([programId, documentTypeId])
+  @@map("ProgramRequiredDocument")
+}
+
+model Application {
+  id                Int       @id @default(autoincrement())
+  applicantId       Int       @map("applicant_id")
+  programId         Int       @map("program_id")
+  responsibleUserId Int?      @map("responsible_user_id")
+  source            String
+  admissionBasis    String    @map("admission_basis")
+  studyForm         String?   @map("study_form")
+  status            String    @default("new")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+  applicant         Applicant @relation(fields: [applicantId], references: [id])
+  program           Program   @relation(fields: [programId], references: [id])
+  responsibleUser   User?     @relation("ResponsibleUser", fields: [responsibleUserId], references: [id])
+  payments          Payment[]
+  statusHistory     ApplicationStatusHistory[]
+  notifications     Notification[]
+}
+
+model DocumentType {
+  id                Int                      @id @default(autoincrement())
+  name              String                   @unique
+  description       String?
+  documents         Document[]
+  programRequirements ProgramRequiredDocument[]
+}
+
+model Document {
+  id             Int       @id @default(autoincrement())
+  applicantId    Int       @map("applicant_id")
+  documentTypeId Int       @map("document_type_id")
+  filePath       String    @map("file_path")
+  fileName       String    @map("file_name")
+  status         String    @default("unchecked")
+  comment        String?
+  uploadedAt     DateTime  @default(now()) @map("uploaded_at")
+  verifiedById   Int?      @map("verified_by")
+  verifiedAt     DateTime? @map("verified_at")
+  applicant      Applicant @relation(fields: [applicantId], references: [id])
+  documentType   DocumentType @relation(fields: [documentTypeId], references: [id])
+  verifiedBy     User?     @relation("VerifiedBy", fields: [verifiedById], references: [id])
+}
+
+model Payment {
+  id                   Int       @id @default(autoincrement())
+  applicationId        Int       @map("application_id")
+  confirmedById        Int?      @map("confirmed_by")
+  paymentType          String    @map("payment_type")
+  totalAmount          Float     @map("total_amount")
+  requiredAmount       Float     @map("required_amount")
+  paidAmount           Float     @default(0) @map("paid_amount")
+  remainingAmount      Float     @map("remaining_amount")
+  paymentDate          DateTime? @map("payment_date")
+  status               String    @default("awaiting")
+  paymentDocumentPath  String?   @map("payment_document_path")
+  comment              String?
+  confirmedAt          DateTime? @map("confirmed_at")
+  application          Application @relation(fields: [applicationId], references: [id])
+  confirmedBy          User?     @relation("ConfirmedBy", fields: [confirmedById], references: [id])
+}
+
+model ApplicationStatusHistory {
+  id            Int         @id @default(autoincrement())
+  applicationId Int         @map("application_id")
+  changedById   Int?        @map("changed_by")
+  oldStatus     String      @map("old_status")
+  newStatus     String      @map("new_status")
+  comment       String?
+  changedAt     DateTime    @default(now()) @map("changed_at")
+  application   Application @relation(fields: [applicationId], references: [id])
+  changedBy     User?       @relation(fields: [changedById], references: [id])
+}
+
+model Notification {
+  id            Int       @id @default(autoincrement())
+  applicationId Int       @map("application_id")
+  applicantId   Int       @map("applicant_id")
+  type          String
+  email         String
+  subject       String
+  message       String
+  status        String    @default("created")
+  sentAt        DateTime? @map("sent_at")
+  application   Application @relation(fields: [applicationId], references: [id])
+  applicant     Applicant   @relation(fields: [applicantId], references: [id])
+}

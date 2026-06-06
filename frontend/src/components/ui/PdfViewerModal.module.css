@@ -1,0 +1,40 @@
+.viewer {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: stretch;
+  height: 100%;
+}
+
+.frame {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: none;
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.message {
+  margin: auto;
+  color: var(--color-text-muted);
+}
+
+.error {
+  color: var(--color-danger);
+  margin: auto;
+}
+
+.image {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  display: block;
+  background: #fff;
+  border-radius: var(--radius);
+}
